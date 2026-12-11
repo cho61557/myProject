@@ -1,0 +1,6 @@
+#board {
+    width: 600px;
+    height: 600px;
+    background-image: url("images/lip.png");
+    background-size: 600px 600px;
+}
