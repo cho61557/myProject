@@ -1,6 +1,15 @@
 #board {
-    width: 600px;
-    height: 600px;
-    background-image: url("images/lip.png");
-    background-size: 600px 600px;
+  width: 600px;
+  height: 600px;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.piece {
+  width: 150px;
+  height: 200px;
+}
+
+.piece .swiper-slide {
+  background-size: 600px 600px;
 }
