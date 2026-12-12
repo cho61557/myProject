@@ -1,4 +1,8 @@
-// 12칸 설정: [방향, 거꾸로 쓰는 칸인지]
+// ===== 제품 정보 데이터 =====
+let products = [];
+let current = 0;
+
+// ===== 12칸 설정: [방향, 거꾸로 쓰는 칸인지] =====
 const cells = [
   ["horizontal", true],  ["vertical", true],   ["vertical", false],   ["horizontal", false],
   ["vertical", false],   ["horizontal", true], ["vertical", true],    ["horizontal", true],
@@ -18,8 +22,38 @@ for (let i = 0; i < 12; i++) {
   }));
 }
 
-// 버튼을 누르면 12칸을 한꺼번에 넘기기
-document.getElementById("moveBtn").addEventListener("click", function () {
+// ===== 제품 정보 불러오기 =====
+async function loadProducts() {
+  $("#status").text("불러오는중");
+  try {
+    const response = await fetch("products.json");
+    if (!response.ok) throw new Error("불러오기 실패");
+    products = await response.json();
+
+    if (products.length === 0) {
+      $("#status").text("제품 정보가 없습니다.");
+      return;
+    }
+    $("#status").text("");
+    showProduct();
+  } catch (error) {
+    $("#status").text("통신오류");
+    console.log("통신 실패", error);
+  }
+}
+
+function showProduct() {
+  const p = products[current];
+  $("#info").hide();
+  $("#pname").text(p.name);
+  $("#pprice").text(p.price);
+  $("#pdesc").text(p.desc);
+  $("#info").fadeIn(400);
+}
+
+loadProducts();
+
+$("#moveBtn").on("click", function () {
   for (let i = 0; i < 12; i++) {
     if (cells[i][1]) {
       swipers[i].slidePrev();
@@ -27,33 +61,8 @@ document.getElementById("moveBtn").addEventListener("click", function () {
       swipers[i].slideNext();
     }
   }
-  if (products.length > 0){
-    current = (current + 1)%products.length;
+  if (products.length > 0) {
+    current = (current + 1) % products.length;
     showProduct();
   }
 });
-
-let products = [];
-let current = 0;
-
-async function loadProducts() {
-  $("#status").text("불러오는중");                    
-  try {
-    const response = await fetch("products.json");
-    products = await response.json();              
-    $("#status").text("");
-    showProduct();
-  } catch (error) {
-    $("#status").text("통신오류");                     
-  }
-}
-
-function showProduct() {
-  const p = products[current];                     
-  $("#pname").text(p.name);   
-  $("#pprice").text(p.price);
-  $("#pdesc").text(p.desc);
-}
-
-loadProducts();
-
