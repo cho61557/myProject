@@ -1,0 +1,23 @@
+#board {
+  width: 600px;
+  height: 600px;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.cell {
+  width: 150px;
+  height: 200px;
+}
+
+.swiper-slide {
+  background-size: 600px 600px;
+  background-position: calc(var(--x) * -1) calc(var(--y) * -1);
+}
+
+.p1 { background-image: url("images/lip.png"); }
+.p2 { background-image: url("images/lip2.png"); }
+.p3 { background-image: url("images/lip3.png"); }
+.p4 { background-image: url("images/lip4.png"); }
+.p5 { background-image: url("images/lip5.png"); }
+.p6 { background-image: url("images/lip6.png"); }
