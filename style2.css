@@ -21,3 +21,26 @@
 .p4 { background-image: url("images/lip4.png"); }
 .p5 { background-image: url("images/lip5.png"); }
 .p6 { background-image: url("images/lip6.png"); }
+
+#pname {
+    font-size: 24px;
+    font-weight: bold;
+    white-space: pre-line;
+}
+#pprice {
+    font-size: 12px;
+    color: gray;
+    white-space: pre-line;
+}
+#pdesc{
+    font-size: 14px;
+
+}
+
+#wrap {
+  display: flex;
+  gap: 30px;
+}
+#side {
+  width: 300px;
+}

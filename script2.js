@@ -27,4 +27,33 @@ document.getElementById("moveBtn").addEventListener("click", function () {
       swipers[i].slideNext();
     }
   }
+  if (products.length > 0){
+    current = (current + 1)%products.length;
+    showProduct();
+  }
 });
+
+let products = [];
+let current = 0;
+
+async function loadProducts() {
+  $("#status").text("불러오는중");                    
+  try {
+    const response = await fetch("products.json");
+    products = await response.json();              
+    $("#status").text("");
+    showProduct();
+  } catch (error) {
+    $("#status").text("통신오류");                     
+  }
+}
+
+function showProduct() {
+  const p = products[current];                     
+  $("#pname").text(p.name);   
+  $("#pprice").text(p.price);
+  $("#pdesc").text(p.desc);
+}
+
+loadProducts();
+

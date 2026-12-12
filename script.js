@@ -1,29 +1,60 @@
 const board = document.getElementById("board");
 
+const photos = ["lip.png", "lip2.png", "lip3.png", "lip4.png", "lip5.png", "lip6.png"];
+
+// 12칸의 화살표 방향 (왼쪽 위부터 오른쪽으로, 줄 순서대로)
+const dirs = [
+  "right", "down", "up", "left",
+  "up", "right", "down", "right",
+  "down", "up", "left", "up"
+];
+
+const pieces = [];
+let n = 0;
+
 for (let row = 0; row < 3; row++) {
   for (let col = 0; col < 4; col++) {
+    const dir = dirs[n];
+    n++;
+
+    const isVertical = (dir === "up" || dir === "down");
+    const isReverse = (dir === "right" || dir === "down");
+    const list = isReverse ? photos.slice().reverse() : photos;
+
     const piece = document.createElement("div");
-    piece.className = "piece";
-    piece.style.backgroundPosition = "-" + (col * 150) + "px -" + (row * 200) + "px";
+    piece.className = "piece swiper";
+    const wrapper = document.createElement("div");
+    wrapper.className = "swiper-wrapper";
+
+    for (let i = 0; i < list.length; i++) {
+      const slide = document.createElement("div");
+      slide.className = "swiper-slide";
+      slide.style.backgroundImage = 'url("images/' + list[i] + '")';
+      slide.style.backgroundPosition = "-" + (col * 150) + "px -" + (row * 200) + "px";
+      wrapper.appendChild(slide);
+    }
+
+    piece.appendChild(wrapper);
     board.appendChild(piece);
+
+    const sw = new Swiper(piece, {
+      direction: isVertical ? "vertical" : "horizontal",
+      loop: true,
+      initialSlide: isReverse ? photos.length - 1 : 0,
+      allowTouchMove: false,
+      speed: 600
+    });
+
+    pieces.push({ sw: sw, reverse: isReverse });
   }
 }
 
-// 조각 12개가 각자 움직일 방향 (가로px, 세로px). 위쪽 줄 왼쪽 조각부터 순서대로
-const moves = [
-  [50, 0], [0, 50], [0, -50], [-50, 0],
-  [0, -50], [50, 0], [0, 50], [50, 0],
-  [0, 50], [0, -50], [-50, 0], [0, -50]
-];
-let scattered = false;   // 지금 흩어진 상태인지 기억하는 변수
-
 $("#moveBtn").on("click", function () {
-  $(".piece").each(function (i) {     // 조각을 하나씩 돌면서 i는 몇 번째 조각인지
-    if (scattered) {
-      $(this).css("transform", "none");   // 원래 자리로
+  for (let i = 0; i < pieces.length; i++) {
+    if (pieces[i].reverse) {
+      pieces[i].sw.slidePrev();
     } else {
-      $(this).css("transform", "translate(" + moves[i][0] + "px, " + moves[i][1] + "px)");
+      pieces[i].sw.slideNext();
     }
-  });
-  scattered = !scattered;   // true ↔ false 뒤집기
+  }
 });

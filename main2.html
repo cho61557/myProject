@@ -8,7 +8,7 @@
 </head>
 <body>
   <button id="moveBtn">컬러 바꾸기</button>
-
+<div id="wrap">
   <div id="board">
     <!-- 1줄 -->
     <div class="swiper cell c1" style="--x:0px; --y:0px">
@@ -76,8 +76,18 @@
       </div>
     </div>
   </div>
+  <div id="side">
+    <p id="status"></p>
+    <div id="info">
+      <h2 id="pname"></h2>
+      <p id="pprice"></p>
+      <p id="pdesc"></p>
+    </div>
+  </div>
+</div> 
 
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-  <script src="script2.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="script2.js"></script>
 </body>
 </html>
